@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedir Viaje - Jorge</title>
+<title>Citas y Eventos - Jorge</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   body { background: #f8fafc; }
@@ -18,23 +18,23 @@
 
     <form id="form" class="space-y-5">
       <div>
-        <label class="block text-xl font-semibold mb-2">&iquest;Para qui&eacute;n es?</label>
+        <label class="block text-xl font-semibold mb-2">¿Para quién es?</label>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Pap&aacute;">Pap&aacute;</button>
-          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Mam&aacute;">Mam&aacute;</button>
+          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Papá">Papá</button>
+          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Mamá">Mamá</button>
           <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Ambos">Ambos</button>
         </div>
-        <input type="hidden" id="tipo" value="Pap&aacute;">
+        <input type="hidden" id="tipo" value="Papá">
       </div>
 
       <div>
-        <label class="block text-xl font-semibold mb-2">&iquest;Qu&eacute; necesitan?</label>
-        <input type="text" id="motivo" placeholder="Ej. Consulta m&eacute;dica, Mandado, Tr&amite" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
+        <label class="block text-xl font-semibold mb-2">¿Qué necesitan?</label>
+        <input type="text" id="motivo" placeholder="Ej. Consulta médica, Mandado, Trámite" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xl font-semibold mb-2">D&iacute;a</label>
+          <label class="block text-xl font-semibold mb-2">Día</label>
           <input type="date" id="dia" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
         </div>
         <div>
@@ -47,8 +47,8 @@
     <button id="cta" class="btn-touch w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 active:scale-95 transition">Apartar con Jorge</button>
 
     <div id="resultado" class="hidden flex flex-col gap-3 w-full mt-4 text-center">
-      <a id="linkWA" class="btn-touch block w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 whitespace-normal">&#128241; Enviar por WhatsApp</a>
-      <a id="linkCal" class="btn-touch block w-full bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 whitespace-normal">&#128197; Agregar a Google Calendar</a>
+      <a id="linkWA" class="btn-touch block w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700">💬 Enviar por WhatsApp</a>
+      <a id="linkCal" class="btn-touch block w-full bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700">📅 Agregar a Google Calendar</a>
     </div>
 
     <p id="error" class="hidden text-center text-red-600 text-lg font-semibold">Por favor, llena todos los campos.</p>
@@ -90,18 +90,19 @@
     function fmt(d) {
       return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00Z';
     }
+
     var calURL = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent('Viaje con Jorge - ' + tipo) +
-      '&details=' + encodeURIComponent('Motivo: ' + motivo + '\nSolicitado por: los pap&aacute;s') +
+      '&text=' + encodeURIComponent('Cita con Jorge - ' + tipo) +
+      '&details=' + encodeURIComponent('Motivo: ' + motivo + '\nSolicitado por: los papás') +
       '&dates=' + fmt(start) + '/' + fmt(end);
 
-    var texto = 'Hola Jorge,\n' +
-      'Por favor aparta un viaje/cita:\n' +
+    var texto = 'Hola Jorge, por favor aparta una cita/evento:\n' +
       'Nombre: ' + tipo + '\n' +
       'Motivo: ' + motivo + '\n' +
-      'D&iacute;a: ' + dia + '\n' +
+      'Día: ' + dia + '\n' +
       'Hora: ' + hora + '\n' +
-      'Agregar al calendario: ' + calURL + '\n';
+      '\nAgregar al calendario:\n' +
+      calURL;
 
     var waURL = 'https://wa.me/528115917703?text=' + encodeURIComponent(texto);
     document.getElementById('linkWA').href = waURL;
