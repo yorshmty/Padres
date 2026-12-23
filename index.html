@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedir Viaje - Jorge</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background: #f8fafc; }
+  .btn-touch { min-height: 72px; font-size: 1.25rem; }
+  input, select { min-height: 56px; font-size: 1.125rem; }
+</style>
+</head>
+<body class="p-4 min-h-screen flex flex-col items-center justify-center text-slate-900">
+  <div class="w-full max-w-md space-y-6">
+    <h1 class="text-3xl font-bold text-center text-green-700">Citas y Eventos</h1>
+    <p class="text-center text-lg text-slate-600">Agenda familiar para organizar pendientes con tiempo.</p>
+
+    <form id="form" class="space-y-5">
+      <div>
+        <label class="block text-xl font-semibold mb-2">&iquest;Para qui&eacute;n es?</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Pap&aacute;">Pap&aacute;</button>
+          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Mam&aacute;">Mam&aacute;</button>
+          <button type="button" class="btn-touch bg-white border-2 border-slate-300 rounded-xl hover:bg-slate-50 text-slate-800" data-tipo="Ambos">Ambos</button>
+        </div>
+        <input type="hidden" id="tipo" value="Pap&aacute;">
+      </div>
+
+      <div>
+        <label class="block text-xl font-semibold mb-2">&iquest;Qu&eacute; necesitan?</label>
+        <input type="text" id="motivo" placeholder="Ej. Consulta m&eacute;dica, Mandado, Tr&amite" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xl font-semibold mb-2">D&iacute;a</label>
+          <input type="date" id="dia" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xl font-semibold mb-2">Hora</label>
+          <input type="time" id="hora" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none">
+        </div>
+      </div>
+    </form>
+
+    <button id="cta" class="btn-touch w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 active:scale-95 transition">Apartar con Jorge</button>
+
+    <div id="resultado" class="hidden space-y-3 mt-4 text-center">
+      <a id="linkWA" class="btn-touch w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700">&#128241; Enviar por WhatsApp</a>
+      <a id="linkCal" class="btn-touch w-full bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700">&#128197; Agregar a Google Calendar</a>
+    </div>
+
+    <p id="error" class="hidden text-center text-red-600 text-lg font-semibold">Por favor, llena todos los campos.</p>
+  </div>
+
+<script>
+(function() {
+  var tipoBtns = document.querySelectorAll('[data-tipo]');
+  var tipoInput = document.getElementById('tipo');
+  var i;
+  for (i = 0; i < tipoBtns.length; i++) {
+    tipoBtns[i].addEventListener('click', function() {
+      var j;
+      for (j = 0; j < tipoBtns.length; j++) {
+        tipoBtns[j].classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold');
+        tipoBtns[j].classList.add('bg-white', 'border-slate-300', 'text-slate-800');
+      }
+      this.classList.remove('bg-white', 'border-slate-300', 'text-slate-800');
+      this.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold');
+      tipoInput.value = this.getAttribute('data-tipo');
+    });
+  }
+
+  document.getElementById('cta').addEventListener('click', function() {
+    var tipo = document.getElementById('tipo').value;
+    var motivo = document.getElementById('motivo').value.trim();
+    var dia = document.getElementById('dia').value;
+    var hora = document.getElementById('hora').value;
+
+    if (!motivo || !dia || !hora) {
+      document.getElementById('error').classList.remove('hidden');
+      return;
+    }
+    document.getElementById('error').classList.add('hidden');
+
+    var texto = 'Hola Jorge,\n' +
+      'Por favor aparta un viaje/cita:\n' +
+      'Nombre: ' + tipo + '\n' +
+      'Motivo: ' + motivo + '\n' +
+      'D&iacute;a: ' + dia + '\n' +
+      'Hora: ' + hora + '\n';
+
+    var waURL = 'https://wa.me/528115917703?text=' + encodeURIComponent(texto);
+    document.getElementById('linkWA').href = waURL;
+
+    var start = new Date(dia + 'T' + hora);
+    var end = new Date(start.getTime() + 60 * 60 * 1000);
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function fmt(d) {
+      return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00Z';
+    }
+    var calURL = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Viaje con Jorge - ' + tipo) +
+      '&details=' + encodeURIComponent('Motivo: ' + motivo + '\nSolicitado por: los pap&aacute;s') +
+      '&dates=' + fmt(start) + '/' + fmt(end);
+    document.getElementById('linkCal').href = calURL;
+
+    document.getElementById('resultado').classList.remove('hidden');
+    window.open(waURL, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
