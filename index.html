@@ -46,9 +46,9 @@
 
     <button id="cta" class="btn-touch w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 active:scale-95 transition">Apartar con Jorge</button>
 
-    <div id="resultado" class="hidden space-y-3 mt-4 text-center">
-      <a id="linkWA" class="btn-touch w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700">&#128241; Enviar por WhatsApp</a>
-      <a id="linkCal" class="btn-touch w-full bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700">&#128197; Agregar a Google Calendar</a>
+    <div id="resultado" class="hidden flex flex-col gap-3 w-full mt-4 text-center">
+      <a id="linkWA" class="btn-touch block w-full bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 whitespace-normal">&#128241; Enviar por WhatsApp</a>
+      <a id="linkCal" class="btn-touch block w-full bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 whitespace-normal">&#128197; Agregar a Google Calendar</a>
     </div>
 
     <p id="error" class="hidden text-center text-red-600 text-lg font-semibold">Por favor, llena todos los campos.</p>
@@ -84,16 +84,6 @@
     }
     document.getElementById('error').classList.add('hidden');
 
-    var texto = 'Hola Jorge,\n' +
-      'Por favor aparta un viaje/cita:\n' +
-      'Nombre: ' + tipo + '\n' +
-      'Motivo: ' + motivo + '\n' +
-      'D&iacute;a: ' + dia + '\n' +
-      'Hora: ' + hora + '\n';
-
-    var waURL = 'https://wa.me/528115917703?text=' + encodeURIComponent(texto);
-    document.getElementById('linkWA').href = waURL;
-
     var start = new Date(dia + 'T' + hora);
     var end = new Date(start.getTime() + 60 * 60 * 1000);
     function pad(n) { return String(n).padStart(2, '0'); }
@@ -104,6 +94,17 @@
       '&text=' + encodeURIComponent('Viaje con Jorge - ' + tipo) +
       '&details=' + encodeURIComponent('Motivo: ' + motivo + '\nSolicitado por: los pap&aacute;s') +
       '&dates=' + fmt(start) + '/' + fmt(end);
+
+    var texto = 'Hola Jorge,\n' +
+      'Por favor aparta un viaje/cita:\n' +
+      'Nombre: ' + tipo + '\n' +
+      'Motivo: ' + motivo + '\n' +
+      'D&iacute;a: ' + dia + '\n' +
+      'Hora: ' + hora + '\n' +
+      'Agregar al calendario: ' + calURL + '\n';
+
+    var waURL = 'https://wa.me/528115917703?text=' + encodeURIComponent(texto);
+    document.getElementById('linkWA').href = waURL;
     document.getElementById('linkCal').href = calURL;
 
     document.getElementById('resultado').classList.remove('hidden');
